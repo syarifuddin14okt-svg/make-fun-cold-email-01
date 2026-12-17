@@ -7,20 +7,22 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ENTRY = `SUBJECT (pick one):
-1. Quick idea for [Company]
-2. How [similar company] improved [metric]
-3. [Outcome] for [Company]?
+1. [Name], quick idea for [Company]'s [pain point]
+2. How [similar company] cut [metric] by [%]
+3. [Outcome] without [hated step/cost]?
 
-Hi [Name] — saw [trigger] at [Company]. Many teams struggle with [pain point] and lose [hours/$] every [week/month].
+Hi [Name] — saw [real trigger: launch, hire, post] at [Company]. Teams like yours tell us [pain point] eats [hours/$] every [week/month].
 
-[Product] helps [role] [outcome] by [how it works], without [trade-off].
+[Product] helps [role] [outcome] by [how it works], without [trade-off]. [Similar company] used it to [result] in [timeframe].
 
-Open to a 15-min call on [day] to see if it fits [Company]?
+Open to 15 min on [Tue 10:00 or Thu 14:00]? I'll bring one idea tailored to [Company]; if it's not useful, no follow-up from me.
 
-— [Your name], [role]
+— [Your name], [role], [Product]
 
-FOLLOW-UP (day 3):
-Hi [Name], just bumping this. Worth a quick look, or should I close the loop?`;
+FOLLOW-UP (day 3, same thread):
+Hi [Name], floating this up. Want the 2-min [demo/checklist] instead? Reply "send" and I'll share it. If [pain point] isn't a priority, say so and I'll close the loop.
+
+Fill rule: swap every bracket; keep the trigger real and specific.`;
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const text = ENTRY.trim();
